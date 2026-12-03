@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>User Profile Dashboard</title></head>
+<body>
+    <h2>User Profile Dashboard</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+        {% for message in messages %}
+          <li style="color: green;"><strong>{{ message }}</strong></li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <p><strong>Display Name:</strong> {{ user.display_name }}</p>
+    <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}" alt="Profile Picture" width="150">
+
+    <hr>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Update Display Name:</label><br>
+        <input type="text" name="display_name" value="{{ user.display_name }}" required><br><br>
+        <label>Upload Profile Picture (.jpg, .jpeg, .png):</label><br>
+        <input type="file" name="profile_pic" accept=".jpg,.jpeg,.png"><br><br>
+        <button type="submit">Update Profile</button>
+    </form>
+</body>
+</html>
